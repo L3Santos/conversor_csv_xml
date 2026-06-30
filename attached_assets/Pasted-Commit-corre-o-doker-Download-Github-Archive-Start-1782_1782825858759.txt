@@ -1,0 +1,545 @@
+Commit: correção doker 
+##########################################
+### Download Github Archive Started...
+### Tue, 30 Jun 2026 13:22:42 GMT
+##########################################
+
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.12kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22-alpine
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.5s
+
+#2 [internal] load metadata for docker.io/library/node:22-alpine
+#2 DONE 0.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 338B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 8.60kB 0.0s done
+#5 DONE 0.0s
+
+#6 [frontend-build 1/6] FROM docker.io/library/node:22-alpine@sha256:16e22a550f3863206a3f701448c45f7912c6896a62de43add43bb9c86130c3e2
+#6 resolve docker.io/library/node:22-alpine@sha256:16e22a550f3863206a3f701448c45f7912c6896a62de43add43bb9c86130c3e2 0.0s done
+#6 CACHED
+
+#7 [stage-1 1/8] FROM docker.io/library/python:3.12-slim@sha256:423ed6ab25b1921a477529254bfeeabf5855151dc2c3141699a1bfc852199fbf
+#7 resolve docker.io/library/python:3.12-slim@sha256:423ed6ab25b1921a477529254bfeeabf5855151dc2c3141699a1bfc852199fbf 0.0s done
+#7 CACHED
+
+#8 [stage-1 2/8] RUN apt-get update &&     apt-get install -y --no-install-recommends         nginx         supervisor &&     rm -rf /var/lib/apt/lists/*
+#8 0.364 Hit:1 http://deb.debian.org/debian trixie InRelease
+#8 0.366 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#8 0.373 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#8 0.429 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9671 kB]
+#8 0.619 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [5412 B]
+#8 0.619 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [223 kB]
+#8 2.175 Fetched 9990 kB in 2s (5364 kB/s)
+#8 2.175 Reading package lists...
+#8 3.776 Reading package lists...
+#8 5.699 Building dependency tree...
+#8 ...
+
+#9 [frontend-build 2/6] RUN npm install -g pnpm@10
+#9 5.952 
+#9 5.952 added 1 package in 5s
+#9 5.953 
+#9 5.954 1 package is looking for funding
+#9 5.954   run `npm fund` for details
+#9 5.958 npm notice
+#9 5.958 npm notice New major version of npm available! 10.9.8 -> 11.18.0
+#9 5.958 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.18.0
+#9 5.958 npm notice To update run: npm install -g npm@11.18.0
+#9 5.958 npm notice
+#9 DONE 6.3s
+
+#10 [frontend-build 3/6] WORKDIR /app
+#10 DONE 0.1s
+
+#8 [stage-1 2/8] RUN apt-get update &&     apt-get install -y --no-install-recommends         nginx         supervisor &&     rm -rf /var/lib/apt/lists/*
+#8 5.699 Building dependency tree...
+#8 6.297 Reading state information...
+#8 ...
+
+#11 [frontend-build 4/6] COPY . .
+#11 DONE 0.4s
+
+#12 [frontend-build 5/6] RUN pnpm install --no-frozen-lockfile
+#12 2.396 Scope: all 7 workspace projects
+#12 4.022 
+#12 4.022    ╭─────────────────────────────────────────╮
+#12 4.022    │                                         │
+#12 4.022    │   Update available! 10.34.4 → 11.9.0.   │
+#12 4.022    │   Changelog: https://pnpm.io/v/11.9.0   │
+#12 4.022    │    To update, run: pnpm add -g pnpm     │
+#12 4.022    │                                         │
+#12 4.022    ╰─────────────────────────────────────────╯
+#12 4.022 
+#12 4.036 Progress: resolved 0, reused 0, downloaded 1, added 0
+#12 5.039 Progress: resolved 7, reused 0, downloaded 7, added 0
+#12 ...
+
+#8 [stage-1 2/8] RUN apt-get update &&     apt-get install -y --no-install-recommends         nginx         supervisor &&     rm -rf /var/lib/apt/lists/*
+#8 7.505 The following additional packages will be installed:
+#8 7.505   iproute2 libbpf1 libcap2-bin libcom-err2 libelf1t64 libexpat1
+#8 7.505   libgssapi-krb5-2 libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libmnl0
+#8 7.512   libpython3-stdlib libpython3.13-minimal libpython3.13-stdlib libtirpc-common
+#8 7.517   libtirpc3t64 libxtables12 media-types nginx-common python3
+#8 7.521   python3-autocommand python3-inflect python3-jaraco.context
+#8 7.521   python3-jaraco.functools python3-minimal python3-more-itertools
+#8 7.521   python3-pkg-resources python3-typeguard python3-typing-extensions python3.13
+#8 7.521   python3.13-minimal
+#8 7.534 Suggested packages:
+#8 7.539   krb5-doc krb5-user fcgiwrap nginx-doc ssl-cert python3-doc python3-tk
+#8 7.539   python3-venv python3-setuptools python3.13-venv python3.13-doc binutils
+#8 7.539   binfmt-support supervisor-doc
+#8 7.539 Recommended packages:
+#8 7.539   libpam-cap krb5-locales
+#8 8.180 The following NEW packages will be installed:
+#8 8.181   iproute2 libbpf1 libcap2-bin libcom-err2 libelf1t64 libexpat1
+#8 8.184   libgssapi-krb5-2 libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libmnl0
+#8 8.184   libpython3-stdlib libpython3.13-minimal libpython3.13-stdlib libtirpc-common
+#8 8.185   libtirpc3t64 libxtables12 media-types nginx nginx-common python3
+#8 8.186   python3-autocommand python3-inflect python3-jaraco.context
+#8 8.186   python3-jaraco.functools python3-minimal python3-more-itertools
+#8 8.186   python3-pkg-resources python3-typeguard python3-typing-extensions python3.13
+#8 8.188   python3.13-minimal supervisor
+#8 8.283 0 upgraded, 34 newly installed, 0 to remove and 0 not upgraded.
+#8 8.283 Need to get 9751 kB of archives.
+#8 8.283 After this operation, 37.1 MB of additional disk space will be used.
+#8 8.283 Get:1 http://deb.debian.org/debian trixie/main amd64 libexpat1 amd64 2.7.1-2 [108 kB]
+#8 8.295 Get:2 http://deb.debian.org/debian trixie/main amd64 libpython3.13-minimal amd64 3.13.5-2+deb13u2 [862 kB]
+#8 8.314 Get:3 http://deb.debian.org/debian trixie/main amd64 python3.13-minimal amd64 3.13.5-2+deb13u2 [2217 kB]
+#8 8.332 Get:4 http://deb.debian.org/debian trixie/main amd64 python3-minimal amd64 3.13.5-1 [27.2 kB]
+#8 8.337 Get:5 http://deb.debian.org/debian trixie/main amd64 media-types all 13.0.0 [29.3 kB]
+#8 8.337 Get:6 http://deb.debian.org/debian trixie/main amd64 libpython3.13-stdlib amd64 3.13.5-2+deb13u2 [1958 kB]
+#8 8.357 Get:7 http://deb.debian.org/debian trixie/main amd64 python3.13 amd64 3.13.5-2+deb13u2 [757 kB]
+#8 8.361 Get:8 http://deb.debian.org/debian trixie/main amd64 libpython3-stdlib amd64 3.13.5-1 [10.2 kB]
+#8 8.362 Get:9 http://deb.debian.org/debian trixie/main amd64 python3 amd64 3.13.5-1 [28.2 kB]
+#8 8.364 Get:10 http://deb.debian.org/debian trixie/main amd64 python3-autocommand all 2.2.2-3 [13.6 kB]
+#8 8.365 Get:11 http://deb.debian.org/debian trixie/main amd64 python3-more-itertools all 10.7.0-1 [67.4 kB]
+#8 8.370 Get:12 http://deb.debian.org/debian trixie/main amd64 python3-typing-extensions all 4.13.2-1 [90.5 kB]
+#8 8.370 Get:13 http://deb.debian.org/debian trixie/main amd64 python3-typeguard all 4.4.2-1 [37.3 kB]
+#8 8.371 Get:14 http://deb.debian.org/debian trixie/main amd64 python3-inflect all 7.3.1-2 [32.4 kB]
+#8 8.374 Get:15 http://deb.debian.org/debian trixie/main amd64 python3-jaraco.context all 6.0.1-1+deb13u1 [8492 B]
+#8 8.374 Get:16 http://deb.debian.org/debian trixie/main amd64 python3-jaraco.functools all 4.1.0-1 [12.0 kB]
+#8 8.377 Get:17 http://deb.debian.org/debian trixie/main amd64 python3-pkg-resources all 78.1.1-0.1 [224 kB]
+#8 8.378 Get:18 http://deb.debian.org/debian trixie/main amd64 supervisor all 4.2.5-3 [311 kB]
+#8 8.383 Get:19 http://deb.debian.org/debian trixie/main amd64 libelf1t64 amd64 0.192-4 [189 kB]
+#8 8.385 Get:20 http://deb.debian.org/debian trixie/main amd64 libbpf1 amd64 1:1.5.0-3 [169 kB]
+#8 8.388 Get:21 http://deb.debian.org/debian trixie/main amd64 libmnl0 amd64 1.0.5-3 [11.9 kB]
+#8 8.390 Get:22 http://deb.debian.org/debian-security trixie-security/main amd64 libkrb5support0 amd64 1.21.3-5+deb13u1 [33.1 kB]
+#8 8.391 Get:23 http://deb.debian.org/debian trixie/main amd64 libcom-err2 amd64 1.47.2-3+b11 [25.0 kB]
+#8 8.391 Get:24 http://deb.debian.org/debian-security trixie-security/main amd64 libk5crypto3 amd64 1.21.3-5+deb13u1 [81.2 kB]
+#8 8.394 Get:25 http://deb.debian.org/debian trixie/main amd64 libkeyutils1 amd64 1.6.3-6 [9456 B]
+#8 8.394 Get:26 http://deb.debian.org/debian-security trixie-security/main amd64 libkrb5-3 amd64 1.21.3-5+deb13u1 [326 kB]
+#8 8.397 Get:27 http://deb.debian.org/debian-security trixie-security/main amd64 libgssapi-krb5-2 amd64 1.21.3-5+deb13u1 [138 kB]
+#8 8.398 Get:28 http://deb.debian.org/debian trixie/main amd64 libtirpc-common all 1.3.6+ds-1 [11.0 kB]
+#8 8.399 Get:29 http://deb.debian.org/debian trixie/main amd64 libtirpc3t64 amd64 1.3.6+ds-1 [83.3 kB]
+#8 8.402 Get:30 http://deb.debian.org/debian trixie/main amd64 libxtables12 amd64 1.8.11-2 [31.9 kB]
+#8 8.403 Get:31 http://deb.debian.org/debian trixie/main amd64 libcap2-bin amd64 1:2.75-10+deb13u1+b1 [36.4 kB]
+#8 8.405 Get:32 http://deb.debian.org/debian trixie/main amd64 iproute2 amd64 6.15.0-1 [1089 kB]
+#8 8.416 Get:33 http://deb.debian.org/debian-security trixie-security/main amd64 nginx-common all 1.26.3-3+deb13u6 [111 kB]
+#8 8.420 Get:34 http://deb.debian.org/debian-security trixie-security/main amd64 nginx amd64 1.26.3-3+deb13u6 [611 kB]
+#8 8.871 debconf: unable to initialize frontend: Dialog
+#8 8.872 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#8 8.873 debconf: falling back to frontend: Readline
+#8 8.874 debconf: unable to initialize frontend: Readline
+#8 8.874 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 34.)
+#8 8.874 debconf: falling back to frontend: Teletype
+#8 8.887 debconf: unable to initialize frontend: Teletype
+#8 8.888 debconf: (This frontend requires a controlling tty.)
+#8 8.890 debconf: falling back to frontend: Noninteractive
+#8 12.87 Preconfiguring packages ...
+#8 13.06 Fetched 9751 kB in 0s (54.6 MB/s)
+#8 13.12 Selecting previously unselected package libexpat1:amd64.
+(Reading database ... 5645 files and directories currently installed.)
+#8 13.19 Preparing to unpack .../libexpat1_2.7.1-2_amd64.deb ...
+#8 13.20 Unpacking libexpat1:amd64 (2.7.1-2) ...
+#8 13.29 Selecting previously unselected package libpython3.13-minimal:amd64.
+#8 13.29 Preparing to unpack .../libpython3.13-minimal_3.13.5-2+deb13u2_amd64.deb ...
+#8 13.30 Unpacking libpython3.13-minimal:amd64 (3.13.5-2+deb13u2) ...
+#8 13.64 Selecting previously unselected package python3.13-minimal.
+#8 13.64 Preparing to unpack .../python3.13-minimal_3.13.5-2+deb13u2_amd64.deb ...
+#8 13.66 Unpacking python3.13-minimal (3.13.5-2+deb13u2) ...
+#8 14.01 Setting up libpython3.13-minimal:amd64 (3.13.5-2+deb13u2) ...
+#8 14.03 Setting up libexpat1:amd64 (2.7.1-2) ...
+#8 14.04 Setting up python3.13-minimal (3.13.5-2+deb13u2) ...
+#8 17.00 Selecting previously unselected package python3-minimal.
+(Reading database ... 5979 files and directories currently installed.)
+#8 17.04 Preparing to unpack .../python3-minimal_3.13.5-1_amd64.deb ...
+#8 17.05 Unpacking python3-minimal (3.13.5-1) ...
+#8 17.25 Selecting previously unselected package media-types.
+#8 17.25 Preparing to unpack .../media-types_13.0.0_all.deb ...
+#8 17.26 Unpacking media-types (13.0.0) ...
+#8 17.36 Selecting previously unselected package libpython3.13-stdlib:amd64.
+#8 17.37 Preparing to unpack .../libpython3.13-stdlib_3.13.5-2+deb13u2_amd64.deb ...
+#8 17.37 Unpacking libpython3.13-stdlib:amd64 (3.13.5-2+deb13u2) ...
+#8 18.00 Selecting previously unselected package python3.13.
+#8 18.01 Preparing to unpack .../python3.13_3.13.5-2+deb13u2_amd64.deb ...
+#8 18.01 Unpacking python3.13 (3.13.5-2+deb13u2) ...
+#8 18.17 Selecting previously unselected package libpython3-stdlib:amd64.
+#8 18.17 Preparing to unpack .../libpython3-stdlib_3.13.5-1_amd64.deb ...
+#8 18.19 Unpacking libpython3-stdlib:amd64 (3.13.5-1) ...
+#8 18.27 Setting up python3-minimal (3.13.5-1) ...
+#8 18.73 Selecting previously unselected package python3.
+(Reading database ... 6433 files and directories currently installed.)
+#8 18.76 Preparing to unpack .../00-python3_3.13.5-1_amd64.deb ...
+#8 18.77 Unpacking python3 (3.13.5-1) ...
+#8 18.85 Selecting previously unselected package python3-autocommand.
+#8 18.85 Preparing to unpack .../01-python3-autocommand_2.2.2-3_all.deb ...
+#8 18.86 Unpacking python3-autocommand (2.2.2-3) ...
+#8 18.92 Selecting previously unselected package python3-more-itertools.
+#8 18.93 Preparing to unpack .../02-python3-more-itertools_10.7.0-1_all.deb ...
+#8 18.93 Unpacking python3-more-itertools (10.7.0-1) ...
+#8 19.05 Selecting previously unselected package python3-typing-extensions.
+#8 19.05 Preparing to unpack .../03-python3-typing-extensions_4.13.2-1_all.deb ...
+#8 19.06 Unpacking python3-typing-extensions (4.13.2-1) ...
+#8 19.13 Selecting previously unselected package python3-typeguard.
+#8 19.13 Preparing to unpack .../04-python3-typeguard_4.4.2-1_all.deb ...
+#8 19.14 Unpacking python3-typeguard (4.4.2-1) ...
+#8 19.21 Selecting previously unselected package python3-inflect.
+#8 19.22 Preparing to unpack .../05-python3-inflect_7.3.1-2_all.deb ...
+#8 19.22 Unpacking python3-inflect (7.3.1-2) ...
+#8 19.34 Selecting previously unselected package python3-jaraco.context.
+#8 19.34 Preparing to unpack .../06-python3-jaraco.context_6.0.1-1+deb13u1_all.deb ...
+#8 19.35 Unpacking python3-jaraco.context (6.0.1-1+deb13u1) ...
+#8 19.42 Selecting previously unselected package python3-jaraco.functools.
+#8 19.42 Preparing to unpack .../07-python3-jaraco.functools_4.1.0-1_all.deb ...
+#8 19.43 Unpacking python3-jaraco.functools (4.1.0-1) ...
+#8 19.64 Selecting previously unselected package python3-pkg-resources.
+#8 19.66 Preparing to unpack .../08-python3-pkg-resources_78.1.1-0.1_all.deb ...
+#8 19.68 Unpacking python3-pkg-resources (78.1.1-0.1) ...
+#8 19.90 Selecting previously unselected package supervisor.
+#8 19.90 Preparing to unpack .../09-supervisor_4.2.5-3_all.deb ...
+#8 19.91 Unpacking supervisor (4.2.5-3) ...
+#8 20.10 Selecting previously unselected package libelf1t64:amd64.
+#8 20.11 Preparing to unpack .../10-libelf1t64_0.192-4_amd64.deb ...
+#8 20.12 Unpacking libelf1t64:amd64 (0.192-4) ...
+#8 20.22 Selecting previously unselected package libbpf1:amd64.
+#8 20.23 Preparing to unpack .../11-libbpf1_1%3a1.5.0-3_amd64.deb ...
+#8 20.23 Unpacking libbpf1:amd64 (1:1.5.0-3) ...
+#8 20.33 Selecting previously unselected package libmnl0:amd64.
+#8 20.33 Preparing to unpack .../12-libmnl0_1.0.5-3_amd64.deb ...
+#8 20.34 Unpacking libmnl0:amd64 (1.0.5-3) ...
+#8 20.42 Selecting previously unselected package libkrb5support0:amd64.
+#8 20.42 Preparing to unpack .../13-libkrb5support0_1.21.3-5+deb13u1_amd64.deb ...
+#8 20.43 Unpacking libkrb5support0:amd64 (1.21.3-5+deb13u1) ...
+#8 20.56 Selecting previously unselected package libcom-err2:amd64.
+#8 20.57 Preparing to unpack .../14-libcom-err2_1.47.2-3+b11_amd64.deb ...
+#8 20.58 Unpacking libcom-err2:amd64 (1.47.2-3+b11) ...
+#8 20.66 Selecting previously unselected package libk5crypto3:amd64.
+#8 20.67 Preparing to unpack .../15-libk5crypto3_1.21.3-5+deb13u1_amd64.deb ...
+#8 20.67 Unpacking libk5crypto3:amd64 (1.21.3-5+deb13u1) ...
+#8 20.76 Selecting previously unselected package libkeyutils1:amd64.
+#8 20.77 Preparing to unpack .../16-libkeyutils1_1.6.3-6_amd64.deb ...
+#8 20.77 Unpacking libkeyutils1:amd64 (1.6.3-6) ...
+#8 20.95 Selecting previously unselected package libkrb5-3:amd64.
+#8 20.95 Preparing to unpack .../17-libkrb5-3_1.21.3-5+deb13u1_amd64.deb ...
+#8 20.96 Unpacking libkrb5-3:amd64 (1.21.3-5+deb13u1) ...
+#8 21.12 Selecting previously unselected package libgssapi-krb5-2:amd64.
+#8 21.12 Preparing to unpack .../18-libgssapi-krb5-2_1.21.3-5+deb13u1_amd64.deb ...
+#8 21.12 Unpacking libgssapi-krb5-2:amd64 (1.21.3-5+deb13u1) ...
+#8 21.22 Selecting previously unselected package libtirpc-common.
+#8 21.22 Preparing to unpack .../19-libtirpc-common_1.3.6+ds-1_all.deb ...
+#8 21.23 Unpacking libtirpc-common (1.3.6+ds-1) ...
+#8 21.33 Selecting previously unselected package libtirpc3t64:amd64.
+#8 21.34 Preparing to unpack .../20-libtirpc3t64_1.3.6+ds-1_amd64.deb ...
+#8 21.38 Adding 'diversion of /lib/x86_64-linux-gnu/libtirpc.so.3 to /lib/x86_64-linux-gnu/libtirpc.so.3.usr-is-merged by libtirpc3t64'
+#8 21.40 Adding 'diversion of /lib/x86_64-linux-gnu/libtirpc.so.3.0.0 to /lib/x86_64-linux-gnu/libtirpc.so.3.0.0.usr-is-merged by libtirpc3t64'
+#8 21.41 Unpacking libtirpc3t64:amd64 (1.3.6+ds-1) ...
+#8 21.64 Selecting previously unselected package libxtables12:amd64.
+#8 21.66 Preparing to unpack .../21-libxtables12_1.8.11-2_amd64.deb ...
+#8 21.68 Unpacking libxtables12:amd64 (1.8.11-2) ...
+#8 21.80 Selecting previously unselected package libcap2-bin.
+#8 21.80 Preparing to unpack .../22-libcap2-bin_1%3a2.75-10+deb13u1+b1_amd64.deb ...
+#8 21.81 Unpacking libcap2-bin (1:2.75-10+deb13u1+b1) ...
+#8 21.92 Selecting previously unselected package iproute2.
+#8 21.93 Preparing to unpack .../23-iproute2_6.15.0-1_amd64.deb ...
+#8 22.23 Unpacking iproute2 (6.15.0-1) ...
+#8 22.57 Selecting previously unselected package nginx-common.
+#8 22.58 Preparing to unpack .../24-nginx-common_1.26.3-3+deb13u6_all.deb ...
+#8 22.60 Unpacking nginx-common (1.26.3-3+deb13u6) ...
+#8 22.81 Selecting previously unselected package nginx.
+#8 22.81 Preparing to unpack .../25-nginx_1.26.3-3+deb13u6_amd64.deb ...
+#8 22.83 Unpacking nginx (1.26.3-3+deb13u6) ...
+#8 ...
+
+#12 [frontend-build 5/6] RUN pnpm install --no-frozen-lockfile
+#12 6.045 Progress: resolved 13, reused 0, downloaded 13, added 0
+#12 7.082 Progress: resolved 44, reused 0, downloaded 44, added 0
+#12 8.247 Progress: resolved 51, reused 0, downloaded 51, added 0
+#12 9.247 Progress: resolved 52, reused 0, downloaded 52, added 0
+#12 10.95 Progress: resolved 52, reused 0, downloaded 53, added 0
+#12 11.96 Progress: resolved 57, reused 0, downloaded 57, added 0
+#12 13.25 Progress: resolved 57, reused 0, downloaded 58, added 0
+#12 14.26 artifacts/nfe-converter                  |  WARN  deprecated recharts@2.15.4
+#12 14.26 Progress: resolved 63, reused 0, downloaded 63, added 0
+#12 15.26 Progress: resolved 66, reused 0, downloaded 66, added 0
+#12 ...
+
+#8 [stage-1 2/8] RUN apt-get update &&     apt-get install -y --no-install-recommends         nginx         supervisor &&     rm -rf /var/lib/apt/lists/*
+#8 23.17 Setting up media-types (13.0.0) ...
+#8 23.23 Setting up libkeyutils1:amd64 (1.6.3-6) ...
+#8 23.25 Setting up libtirpc-common (1.3.6+ds-1) ...
+#8 23.28 Setting up nginx-common (1.26.3-3+deb13u6) ...
+#8 23.71 debconf: unable to initialize frontend: Dialog
+#8 23.71 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#8 23.71 debconf: falling back to frontend: Readline
+#8 23.71 debconf: unable to initialize frontend: Readline
+#8 23.71 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8.)
+#8 23.71 debconf: falling back to frontend: Teletype
+#8 23.73 debconf: unable to initialize frontend: Teletype
+#8 23.73 debconf: (This frontend requires a controlling tty.)
+#8 23.73 debconf: falling back to frontend: Noninteractive
+#8 24.22 Setting up libcom-err2:amd64 (1.47.2-3+b11) ...
+#8 24.24 Setting up libelf1t64:amd64 (0.192-4) ...
+#8 24.25 Setting up libkrb5support0:amd64 (1.21.3-5+deb13u1) ...
+#8 24.26 Setting up libcap2-bin (1:2.75-10+deb13u1+b1) ...
+#8 24.27 Setting up libmnl0:amd64 (1.0.5-3) ...
+#8 24.28 Setting up libk5crypto3:amd64 (1.21.3-5+deb13u1) ...
+#8 24.30 Setting up libxtables12:amd64 (1.8.11-2) ...
+#8 24.31 Setting up libkrb5-3:amd64 (1.21.3-5+deb13u1) ...
+#8 24.32 Setting up libpython3.13-stdlib:amd64 (3.13.5-2+deb13u2) ...
+#8 24.33 Setting up libbpf1:amd64 (1:1.5.0-3) ...
+#8 24.36 Setting up libpython3-stdlib:amd64 (3.13.5-1) ...
+#8 24.42 Setting up python3.13 (3.13.5-2+deb13u2) ...
+#8 26.70 Setting up python3 (3.13.5-1) ...
+#8 26.72 running python rtupdate hooks for python3.13...
+#8 26.72 running python post-rtupdate hooks for python3.13...
+#8 27.20 Setting up python3-autocommand (2.2.2-3) ...
+#8 27.60 Setting up libgssapi-krb5-2:amd64 (1.21.3-5+deb13u1) ...
+#8 27.63 Setting up python3-typing-extensions (4.13.2-1) ...
+#8 28.03 Setting up python3-more-itertools (10.7.0-1) ...
+#8 28.74 Setting up python3-jaraco.functools (4.1.0-1) ...
+#8 29.05 Setting up python3-jaraco.context (6.0.1-1+deb13u1) ...
+#8 29.35 Setting up libtirpc3t64:amd64 (1.3.6+ds-1) ...
+#8 29.36 Setting up iproute2 (6.15.0-1) ...
+#8 29.52 debconf: unable to initialize frontend: Dialog
+#8 29.52 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#8 29.52 debconf: falling back to frontend: Readline
+#8 29.53 debconf: unable to initialize frontend: Readline
+#8 29.53 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8.)
+#8 29.53 debconf: falling back to frontend: Teletype
+#8 29.54 debconf: unable to initialize frontend: Teletype
+#8 29.54 debconf: (This frontend requires a controlling tty.)
+#8 29.54 debconf: falling back to frontend: Noninteractive
+#8 29.74 Setting up python3-typeguard (4.4.2-1) ...
+#8 30.12 Setting up python3-inflect (7.3.1-2) ...
+#8 30.50 Setting up python3-pkg-resources (78.1.1-0.1) ...
+#8 31.08 Setting up supervisor (4.2.5-3) ...
+#8 32.03 invoke-rc.d: could not determine current runlevel
+#8 32.04 invoke-rc.d: policy-rc.d denied execution of start.
+#8 32.33 Setting up nginx (1.26.3-3+deb13u6) ...
+#8 32.37 Not attempting to start NGINX, port 80 is already in use.
+#8 32.38 Processing triggers for libc-bin (2.41-12+deb13u3) ...
+#8 DONE 33.2s
+
+#12 [frontend-build 5/6] RUN pnpm install --no-frozen-lockfile
+#12 16.72 Progress: resolved 66, reused 0, downloaded 67, added 0
+#12 17.73 Progress: resolved 77, reused 0, downloaded 77, added 0
+#12 18.73 Progress: resolved 82, reused 0, downloaded 82, added 0
+#12 19.73 Progress: resolved 158, reused 0, downloaded 154, added 0
+#12 20.74 Progress: resolved 178, reused 0, downloaded 174, added 0
+#12 21.74 Progress: resolved 185, reused 0, downloaded 181, added 0
+#12 22.83 Progress: resolved 185, reused 0, downloaded 182, added 0
+#12 23.84 Progress: resolved 205, reused 0, downloaded 201, added 0
+#12 24.84 Progress: resolved 225, reused 0, downloaded 221, added 0
+#12 25.85 Progress: resolved 240, reused 0, downloaded 239, added 0
+#12 ...
+
+#13 [stage-1 3/8] COPY artifacts/python_api/requirements.txt /tmp/requirements.txt
+#13 DONE 0.1s
+
+#14 [stage-1 4/8] RUN pip install --no-cache-dir -r /tmp/requirements.txt
+#14 ...
+
+#12 [frontend-build 5/6] RUN pnpm install --no-frozen-lockfile
+#12 26.98 Progress: resolved 268, reused 0, downloaded 264, added 0
+#12 27.98 Progress: resolved 276, reused 0, downloaded 271, added 0
+#12 29.00 Progress: resolved 315, reused 0, downloaded 310, added 0
+#12 30.01 Progress: resolved 361, reused 0, downloaded 356, added 0
+#12 31.01 Progress: resolved 396, reused 0, downloaded 391, added 0
+#12 32.03 Progress: resolved 407, reused 0, downloaded 402, added 0
+#12 ...
+
+#14 [stage-1 4/8] RUN pip install --no-cache-dir -r /tmp/requirements.txt
+#14 5.937 Collecting fastapi==0.115.6 (from -r /tmp/requirements.txt (line 1))
+#14 5.995   Downloading fastapi-0.115.6-py3-none-any.whl.metadata (27 kB)
+#14 6.069 Collecting uvicorn==0.32.1 (from uvicorn[standard]==0.32.1->-r /tmp/requirements.txt (line 2))
+#14 6.080   Downloading uvicorn-0.32.1-py3-none-any.whl.metadata (6.6 kB)
+#14 6.113 Collecting python-multipart==0.0.18 (from -r /tmp/requirements.txt (line 3))
+#14 6.128   Downloading python_multipart-0.0.18-py3-none-any.whl.metadata (1.8 kB)
+#14 6.221 Collecting starlette<0.42.0,>=0.40.0 (from fastapi==0.115.6->-r /tmp/requirements.txt (line 1))
+#14 6.229   Downloading starlette-0.41.3-py3-none-any.whl.metadata (6.0 kB)
+#14 6.675 Collecting pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 (from fastapi==0.115.6->-r /tmp/requirements.txt (line 1))
+#14 6.682   Downloading pydantic-2.13.4-py3-none-any.whl.metadata (109 kB)
+#14 6.712 Collecting typing-extensions>=4.8.0 (from fastapi==0.115.6->-r /tmp/requirements.txt (line 1))
+#14 6.718   Downloading typing_extensions-4.15.0-py3-none-any.whl.metadata (3.3 kB)
+#14 6.758 Collecting click>=7.0 (from uvicorn==0.32.1->uvicorn[standard]==0.32.1->-r /tmp/requirements.txt (line 2))
+#14 6.765   Downloading click-8.4.2-py3-none-any.whl.metadata (2.6 kB)
+#14 6.781 Collecting h11>=0.8 (from uvicorn==0.32.1->uvicorn[standard]==0.32.1->-r /tmp/requirements.txt (line 2))
+#14 6.787   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#14 6.847 Collecting httptools>=0.6.3 (from uvicorn[standard]==0.32.1->-r /tmp/requirements.txt (line 2))
+#14 6.853   Downloading httptools-0.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+#14 6.881 Collecting python-dotenv>=0.13 (from uvicorn[standard]==0.32.1->-r /tmp/requirements.txt (line 2))
+#14 6.889   Downloading python_dotenv-1.2.2-py3-none-any.whl.metadata (27 kB)
+#14 6.968 Collecting pyyaml>=5.1 (from uvicorn[standard]==0.32.1->-r /tmp/requirements.txt (line 2))
+#14 6.973   Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+#14 7.038 Collecting uvloop!=0.15.0,!=0.15.1,>=0.14.0 (from uvicorn[standard]==0.32.1->-r /tmp/requirements.txt (line 2))
+#14 7.045   Downloading uvloop-0.22.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (4.9 kB)
+#14 7.218 Collecting watchfiles>=0.13 (from uvicorn[standard]==0.32.1->-r /tmp/requirements.txt (line 2))
+#14 7.225   Downloading watchfiles-1.2.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+#14 7.410 Collecting websockets>=10.4 (from uvicorn[standard]==0.32.1->-r /tmp/requirements.txt (line 2))
+#14 7.419   Downloading websockets-16.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.8 kB)
+#14 7.454 Collecting annotated-types>=0.6.0 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.6->-r /tmp/requirements.txt (line 1))
+#14 7.463   Downloading annotated_types-0.7.0-py3-none-any.whl.metadata (15 kB)
+#14 9.348 Collecting pydantic-core==2.46.4 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.6->-r /tmp/requirements.txt (line 1))
+#14 9.356   Downloading pydantic_core-2.46.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.6 kB)
+#14 9.379 Collecting typing-inspection>=0.4.2 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.6->-r /tmp/requirements.txt (line 1))
+#14 9.394   Downloading typing_inspection-0.4.2-py3-none-any.whl.metadata (2.6 kB)
+#14 9.437 Collecting anyio<5,>=3.4.0 (from starlette<0.42.0,>=0.40.0->fastapi==0.115.6->-r /tmp/requirements.txt (line 1))
+#14 9.444   Downloading anyio-4.14.1-py3-none-any.whl.metadata (4.6 kB)
+#14 9.499 Collecting idna>=2.8 (from anyio<5,>=3.4.0->starlette<0.42.0,>=0.40.0->fastapi==0.115.6->-r /tmp/requirements.txt (line 1))
+#14 9.507   Downloading idna-3.18-py3-none-any.whl.metadata (6.1 kB)
+#14 9.555 Downloading fastapi-0.115.6-py3-none-any.whl (94 kB)
+#14 9.560 Downloading uvicorn-0.32.1-py3-none-any.whl (63 kB)
+#14 9.570 Downloading python_multipart-0.0.18-py3-none-any.whl (24 kB)
+#14 9.576 Downloading click-8.4.2-py3-none-any.whl (119 kB)
+#14 9.582 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#14 9.591 Downloading httptools-0.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (523 kB)
+#14 9.601 Downloading pydantic-2.13.4-py3-none-any.whl (472 kB)
+#14 9.610 Downloading pydantic_core-2.46.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+#14 9.634    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 126.8 MB/s eta 0:00:00
+#14 9.640 Downloading python_dotenv-1.2.2-py3-none-any.whl (22 kB)
+#14 9.647 Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (807 kB)
+#14 9.663    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 807.9/807.9 kB 155.0 MB/s eta 0:00:00
+#14 9.670 Downloading starlette-0.41.3-py3-none-any.whl (73 kB)
+#14 9.676 Downloading typing_extensions-4.15.0-py3-none-any.whl (44 kB)
+#14 9.685 Downloading uvloop-0.22.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.4 MB)
+#14 9.728    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 125.2 MB/s eta 0:00:00
+#14 9.734 Downloading watchfiles-1.2.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (456 kB)
+#14 9.746 Downloading websockets-16.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (184 kB)
+#14 9.752 Downloading annotated_types-0.7.0-py3-none-any.whl (13 kB)
+#14 9.761 Downloading anyio-4.14.1-py3-none-any.whl (124 kB)
+#14 9.768 Downloading typing_inspection-0.4.2-py3-none-any.whl (14 kB)
+#14 9.782 Downloading idna-3.18-py3-none-any.whl (65 kB)
+#14 9.944 Installing collected packages: websockets, uvloop, typing-extensions, pyyaml, python-multipart, python-dotenv, idna, httptools, h11, click, annotated-types, uvicorn, typing-inspection, pydantic-core, anyio, watchfiles, starlette, pydantic, fastapi
+#14 14.47 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#14 14.47 Successfully installed annotated-types-0.7.0 anyio-4.14.1 click-8.4.2 fastapi-0.115.6 h11-0.16.0 httptools-0.8.0 idna-3.18 pydantic-2.13.4 pydantic-core-2.46.4 python-dotenv-1.2.2 python-multipart-0.0.18 pyyaml-6.0.3 starlette-0.41.3 typing-extensions-4.15.0 typing-inspection-0.4.2 uvicorn-0.32.1 uvloop-0.22.1 watchfiles-1.2.0 websockets-16.0
+#14 14.67 
+#14 14.67 [notice] A new release of pip is available: 25.0.1 -> 26.1.2
+#14 14.67 [notice] To update, run: pip install --upgrade pip
+#14 DONE 15.8s
+
+#12 [frontend-build 5/6] RUN pnpm install --no-frozen-lockfile
+#12 33.17 Progress: resolved 455, reused 0, downloaded 450, added 0
+#12 35.06 Progress: resolved 458, reused 0, downloaded 453, added 0
+#12 35.56 Packages: +453
+#12 35.56 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#12 36.08 Progress: resolved 458, reused 0, downloaded 453, added 1
+#12 37.08 Progress: resolved 458, reused 0, downloaded 453, added 195
+#12 38.08 Progress: resolved 458, reused 0, downloaded 453, added 258
+#12 39.09 Progress: resolved 458, reused 0, downloaded 453, added 272
+#12 40.10 Progress: resolved 458, reused 0, downloaded 453, added 274
+#12 41.10 Progress: resolved 458, reused 0, downloaded 453, added 407
+#12 41.36 Progress: resolved 458, reused 0, downloaded 453, added 453, done
+#12 ...
+
+#15 [stage-1 5/8] COPY artifacts/python_api/ /app/python_api/
+#15 DONE 0.2s
+
+#12 [frontend-build 5/6] RUN pnpm install --no-frozen-lockfile
+#12 42.40 .../esbuild@0.27.3/node_modules/esbuild postinstall$ node install.js
+#12 42.65 .../esbuild@0.27.3/node_modules/esbuild postinstall: Done
+#12 44.13 . preinstall$ sh -c 'rm -f package-lock.json yarn.lock; case "$npm_config_user_agent" in pnpm/*) ;; *) echo "Use pnpm instead" >&2; exit 1 ;; esac'
+#12 44.14 . preinstall: Done
+#12 44.31 
+#12 44.31 devDependencies:
+#12 44.31 + prettier 3.8.4 (3.9.4 is available)
+#12 44.31 + typescript 5.9.3 (6.0.3 is available)
+#12 44.31 
+#12 44.36 Done in 43.8s using pnpm v10.34.4
+#12 DONE 44.8s
+
+#16 [frontend-build 6/6] RUN pnpm --filter @workspace/nfe-converter run build
+#16 2.211 
+#16 2.211 > @workspace/nfe-converter@0.0.0 build /app/artifacts/nfe-converter
+#16 2.211 > vite build --config vite.config.ts
+#16 2.211 
+#16 2.573 /app/node_modules/.pnpm/rollup@4.62.2/node_modules/rollup/dist/native.js:121
+#16 2.573 		throw new Error(
+#16 2.573 		      ^
+#16 2.573 
+#16 2.573 Error: Cannot find module @rollup/rollup-linux-x64-musl. npm has a bug related to optional dependencies (https://github.com/npm/cli/issues/4828). Please try `npm i` again after removing both package-lock.json and node_modules directory.
+#16 2.573     at requireWithFriendlyError (/app/node_modules/.pnpm/rollup@4.62.2/node_modules/rollup/dist/native.js:121:9)
+#16 2.573     at Object.<anonymous> (/app/node_modules/.pnpm/rollup@4.62.2/node_modules/rollup/dist/native.js:130:76)
+#16 2.573     at Module._compile (node:internal/modules/cjs/loader:1781:14)
+#16 2.573     at Object..js (node:internal/modules/cjs/loader:1913:10)
+#16 2.573     at Module.load (node:internal/modules/cjs/loader:1505:32)
+#16 2.573     at Function._load (node:internal/modules/cjs/loader:1309:12)
+#16 2.573     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+#16 2.573     at loadCJSModuleWithModuleLoad (node:internal/modules/esm/translators:335:3)
+#16 2.573     at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:235:7)
+#16 2.573     at ModuleJob.run (node:internal/modules/esm/module_job:343:25) {
+#16 2.573   [cause]: Error: Cannot find module '@rollup/rollup-linux-x64-musl'
+#16 2.573   Require stack:
+#16 2.573   - /app/node_modules/.pnpm/rollup@4.62.2/node_modules/rollup/dist/native.js
+#16 2.573       at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+#16 2.573       at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+#16 2.573       at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+#16 2.573       at Function._load (node:internal/modules/cjs/loader:1216:25)
+#16 2.573       at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+#16 2.573       at Module.require (node:internal/modules/cjs/loader:1527:12)
+#16 2.573       at require (node:internal/modules/helpers:147:16)
+#16 2.573       at requireWithFriendlyError (/app/node_modules/.pnpm/rollup@4.62.2/node_modules/rollup/dist/native.js:103:10)
+#16 2.573       at Object.<anonymous> (/app/node_modules/.pnpm/rollup@4.62.2/node_modules/rollup/dist/native.js:130:76)
+#16 2.573       at Module._compile (node:internal/modules/cjs/loader:1781:14) {
+#16 2.573     code: 'MODULE_NOT_FOUND',
+#16 2.573     requireStack: [
+#16 2.573       '/app/node_modules/.pnpm/rollup@4.62.2/node_modules/rollup/dist/native.js'
+#16 2.573     ]
+#16 2.573   }
+#16 2.573 }
+#16 2.574 
+#16 2.574 Node.js v22.23.1
+#16 2.631 /app/artifacts/nfe-converter:
+#16 2.631  ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @workspace/nfe-converter@0.0.0 build: `vite build --config vite.config.ts`
+#16 2.631 Exit status 1
+#16 ERROR: process "/bin/sh -c pnpm --filter @workspace/nfe-converter run build" did not complete successfully: exit code: 1
+------
+ > [frontend-build 6/6] RUN pnpm --filter @workspace/nfe-converter run build:
+2.573     requireStack: [
+2.573       '/app/node_modules/.pnpm/rollup@4.62.2/node_modules/rollup/dist/native.js'
+2.573     ]
+2.573   }
+2.573 }
+2.574 
+2.574 Node.js v22.23.1
+2.631 /app/artifacts/nfe-converter:
+2.631  ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @workspace/nfe-converter@0.0.0 build: `vite build --config vite.config.ts`
+2.631 Exit status 1
+------
+Dockerfile:20
+--------------------
+  18 |     ENV PORT=3000
+  19 |     ENV BASE_PATH=/
+  20 | >>> RUN pnpm --filter @workspace/nfe-converter run build
+  21 |     
+  22 |     # ─────────────────────────────────────────────────────────────
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c pnpm --filter @workspace/nfe-converter run build" did not complete successfully: exit code: 1
+##########################################
+### Error
+### Tue, 30 Jun 2026 13:23:39 GMT
+##########################################
+
+Command failed with exit code 1: docker buildx build --network host -f /etc/easypanel/projects/servicos-automacao/conversor-csv-xml/code/Dockerfile -t easypanel/servicos-automacao/conversor-csv-xml --label 'keep=true' --no-cache --build-arg 'GIT_SHA=693094ebcdf3ae4697119f11c0a5c3b08cbb77ba' /etc/easypanel/projects/servicos-automacao/conversor-csv-xml/code/

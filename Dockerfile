@@ -1,7 +1,7 @@
 # ─────────────────────────────────────────────────────────────
 # Stage 1 — Build React/Vite frontend
 # ─────────────────────────────────────────────────────────────
-FROM node:22-alpine AS frontend-build
+FROM node:22-slim AS frontend-build
 
 # Install pnpm globally
 RUN npm install -g pnpm@10
