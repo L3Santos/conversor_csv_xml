@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""
+csv_to_nfe_xml.py
+
+Converte um CSV onde cada linha contém um XML completo de NF-e (nfeProc)
+em uma coluna, gerando um arquivo .xml separado para cada linha.
+
+Uso:
+    python3 csv_to_nfe_xml.py entrada.csv [pasta_saida] [--coluna nome_coluna]
+
+Exemplos:
+    python3 csv_to_nfe_xml.py sbr_notafiscal_xml.csv
+    python3 csv_to_nfe_xml.py sbr_notafiscal_xml.csv ./saida
+    python3 csv_to_nfe_xml.py sbr_notafiscal_xml.csv ./saida --coluna xml_nfe_dist
+
+O nome de cada arquivo é extraído do atributo Id="NFe..." dentro do XML.
+Se não encontrar, usa um nome sequencial (nota_0001.xml, nota_0002.xml, ...).
+"""
+
+import csv
+import os
+import re
+import sys
+import argparse
+import logging
+import xml.etree.ElementTree as ET
+
+ID_PATTERN = re.compile(r'Id="(NFe\d+)"')
+
+
+def setup_logging(log_file=None):
+    handlers = [logging.StreamHandler()]
+    if log_file:
+        handlers.append(logging.FileHandler(log_file, encoding="utf-8"))
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s [%(levelname)s] %(message)s",
+        handlers=handlers,
+    )
+
+
+def extract_filename(xml_content: str, fallback_index: int) -> str:
+    match = ID_PATTERN.search(xml_content)
+    if match:
+        return f"{match.group(1)}.xml"
+    return f"nota_{fallback_index:04d}.xml"
+
+
+def convert_csv_to_xml(csv_path: str, output_dir: str, column: str = None, validate: bool = True):
+    os.makedirs(output_dir, exist_ok=True)
+
+    gerados = 0
+    vazios = 0
+    erros_validacao = 0
+    duplicados = 0
+    nomes_usados = set()
+
+    with open(csv_path, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f) if column else csv.reader(f)
+
+        if column:
+            if column not in reader.fieldnames:
+                logging.error(
+                    "Coluna '%s' não encontrada. Colunas disponíveis: %s",
+                    column, reader.fieldnames
+                )
+                sys.exit(1)
+        else:
+            header = next(reader)  # primeira linha é o cabeçalho
+
+        for i, row in enumerate(reader, start=1):
+            xml_content = row[column] if column else row[0]
+
+            if not xml_content or not xml_content.strip():
+                vazios += 1
+                logging.warning("Linha %d vazia, pulando.", i)
+                continue
+
+            filename = extract_filename(xml_content, i)
+
+            # Evita sobrescrever em caso de Id duplicado
+            if filename in nomes_usados:
+                duplicados += 1
+                base, ext = os.path.splitext(filename)
+                filename = f"{base}_{i:04d}{ext}"
+            nomes_usados.add(filename)
+
+            content = xml_content
+            if not content.startswith("<?xml"):
+                content = '<?xml version="1.0" encoding="UTF-8"?>' + content
+
+            filepath = os.path.join(output_dir, filename)
+
+            if validate:
+                try:
+                    ET.fromstring(content)
+                except ET.ParseError as e:
+                    erros_validacao += 1
+                    logging.error("Linha %d: XML inválido (%s). Salvando mesmo assim.", i, e)
+
+            with open(filepath, "w", encoding="utf-8") as out:
+                out.write(content)
+
+            gerados += 1
+
+    logging.info("Concluído.")
+    logging.info("Arquivos gerados: %d", gerados)
+    logging.info("Linhas vazias ignoradas: %d", vazios)
+    logging.info("Nomes duplicados renomeados: %d", duplicados)
+    logging.info("Erros de validação XML: %d", erros_validacao)
+    logging.info("Pasta de saída: %s", os.path.abspath(output_dir))
+
+    return gerados
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Converte um CSV com XMLs de NF-e em arquivos .xml individuais."
+    )
+    parser.add_argument("csv_path", help="Caminho do arquivo CSV de entrada")
+    parser.add_argument(
+        "output_dir", nargs="?", default="./nfe_xmls",
+        help="Pasta onde os XMLs serão salvos (padrão: ./nfe_xmls)"
+    )
+    parser.add_argument(
+        "--coluna", dest="column", default=None,
+        help="Nome da coluna que contém o XML (padrão: usa a primeira coluna do CSV)"
+    )
+    parser.add_argument(
+        "--no-validar", dest="validate", action="store_false",
+        help="Não validar o XML gerado (mais rápido, sem checagem de erro)"
+    )
+    parser.add_argument(
+        "--log", dest="log_file", default=None,
+        help="Caminho de um arquivo de log (opcional, além da saída no terminal)"
+    )
+
+    args = parser.parse_args()
+    setup_logging(args.log_file)
+
+    if not os.path.isfile(args.csv_path):
+        logging.error("Arquivo CSV não encontrado: %s", args.csv_path)
+        sys.exit(1)
+
+    convert_csv_to_xml(args.csv_path, args.output_dir, args.column, args.validate)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "NF-e Converter"
+version = "1.0.0"
+id = "artifacts/nfe-converter"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19853
+
+[services.development]
+run = "pnpm --filter @workspace/nfe-converter run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/nfe-converter", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/nfe-converter/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19853"
+BASE_PATH = "/"

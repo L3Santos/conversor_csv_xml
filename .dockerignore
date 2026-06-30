@@ -1,0 +1,26 @@
+# Dependencies and build outputs
+node_modules
+.pythonlibs
+**/node_modules
+**/dist
+**/__pycache__
+**/*.pyc
+**/*.pyo
+
+# Dev artifacts not needed in production
+artifacts/mockup-sandbox
+.agents
+.local
+attached_assets
+scripts
+
+# Version control
+.git
+.gitignore
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
